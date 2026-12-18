@@ -34,7 +34,7 @@
   .en{color:var(--muted);font-size:12.5px}
   .tag{margin-top:6px;color:var(--c);font-weight:700;font-size:14px}
   @media (prefers-color-scheme:dark){.tag{color:color-mix(in srgb,var(--c) 55%,#fff)}}
-  ul{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:7px;width:100%;text-align:right;flex:1}
+  ul{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:7px;width:100%;text-align:start;flex:1}
   li{display:flex;gap:8px;align-items:center;font-size:13.5px}
   li span{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:color-mix(in srgb,var(--c) 12%,transparent)}
   .stores{display:grid;gap:8px;width:100%}
@@ -44,6 +44,11 @@
   .stores b{font-size:14px;white-space:nowrap}
 
   .vita{--c:#e06a12;--t:#d4f1e6} .kam{--c:#1f7a4d;--t:#cfe9da} .akalat{--c:#c8572d;--t:#fbe3d2} .miz{--c:#7a4a2a;--t:#efe3cf}
+  i{font-style:normal}
+  .lang{position:absolute;top:16px;inset-inline-end:16px;z-index:2;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+  .lang button{border:0;background:none;color:var(--muted);font:700 13.5px "Tajawal",system-ui,sans-serif;padding:6px 13px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  html[lang="en"] .en{direction:rtl}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:4px 20px 22px;display:grid;gap:6px;justify-items:center}
   .contact{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;box-shadow:var(--shadow)}
   .contact:hover{border-color:#c8572d}
@@ -52,7 +57,7 @@
 
   @media (max-width:980px){main{gap:10px}.app{padding:0 10px 12px}ul{display:none}.tag{flex:1;margin-bottom:12px}.stores b{font-size:12.5px}}
   @media (max-width:700px){
-    .hero{padding:26px 14px 16px} .logo{width:64px;height:64px;margin-bottom:10px} .lead{font-size:14px}
+    .hero{padding:62px 14px 16px} .lang{top:12px} .logo{width:64px;height:64px;margin-bottom:10px} .lead{font-size:14px}
     main{gap:6px;padding:4px 8px 18px}
     .app{padding:0 5px 8px;border-radius:14px}
     .band{height:38px} .icon{width:52px;height:52px;border-radius:13px;margin-top:12px;border-width:2px}
@@ -64,18 +69,22 @@
 </head>
 <body>
 <header class="hero">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
   <img class="logo" src="logo.svg" alt="YK">
-  <h1>تطبيقات تسهّل يومك</h1>
-  <p class="lead">مجانية على أندرويد وآيفون، بالعربي والإنجليزي، وبدون تسجيل دخول</p>
+  <h1 data-en="Apps that make your day easier">تطبيقات تسهّل يومك</h1>
+  <p class="lead" data-en="Free on Android and iPhone, in Arabic and English, no sign-in needed">مجانية على أندرويد وآيفون، بالعربي والإنجليزي، وبدون تسجيل دخول</p>
 </header>
 <main>
   <article class="app vita">
     <div class="band"></div>
     <img class="icon" src="icons/vita.png" alt="فيتا">
-    <h2>فيتا</h2>
-    <div class="en">Vita</div>
-    <div class="tag">تذكير الفيتامينات والمكمّلات</div>
-    <ul><li><span>⏰</span>تذكير لكل جرعة في موعدها</li><li><span>⚠️</span>تنبيه للتعارض بين المكمّلات</li><li><span>📚</span>مكتبة لأكثر من 80 مكمّلًا</li></ul>
+    <h2 data-en="Vita">فيتا</h2>
+    <div class="en" data-en="فيتا">Vita</div>
+    <div class="tag" data-en="Vitamin &amp; supplement reminders">تذكير الفيتامينات والمكمّلات</div>
+    <ul><li><span>⏰</span><i data-en="A reminder for every dose, on time">تذكير لكل جرعة في موعدها</i></li><li><span>⚠️</span><i data-en="Warns about supplement interactions">تنبيه للتعارض بين المكمّلات</i></li><li><span>📚</span><i data-en="A library of 80+ supplements">مكتبة لأكثر من 80 مكمّلًا</i></li></ul>
     <div class="stores">
       <a href="https://play.google.com/store/apps/details?id=com.YK.vita" aria-label="فيتا على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
       <a href="https://apps.apple.com/app/id6829805296" aria-label="فيتا على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
@@ -84,10 +93,10 @@
   <article class="app kam">
     <div class="band"></div>
     <img class="icon" src="icons/kambaqi.png" alt="كم باقي؟">
-    <h2>كم باقي؟</h2>
-    <div class="en">Kam Baqi</div>
-    <div class="tag">عدّاد الراتب ورمضان ومناسباتك</div>
-    <ul><li><span>💰</span>الراتب والويكند والأعياد</li><li><span>⏳</span>«كم مضى؟» من يومك المميز</li><li><span>📸</span>بطاقة مشاركة للستوري</li></ul>
+    <h2 data-en="Kam Baqi?">كم باقي؟</h2>
+    <div class="en" data-en="كم باقي؟">Kam Baqi</div>
+    <div class="tag" data-en="Countdown to payday, Ramadan &amp; your days">عدّاد الراتب ورمضان ومناسباتك</div>
+    <ul><li><span>💰</span><i data-en="Payday, weekends and Eid">الراتب والويكند والأعياد</i></li><li><span>⏳</span><i data-en="Count the days since your special day">«كم مضى؟» من يومك المميز</i></li><li><span>📸</span><i data-en="Share cards for your Stories">بطاقة مشاركة للستوري</i></li></ul>
     <div class="stores">
       <a href="https://play.google.com/store/apps/details?id=com.YK.kambaqi" aria-label="كم باقي؟ على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
       <a href="https://apps.apple.com/app/id6831896782" aria-label="كم باقي؟ على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
@@ -96,10 +105,10 @@
   <article class="app akalat">
     <div class="band"></div>
     <img class="icon" src="icons/akalat.png" alt="أكلات اليوم وبكرة">
-    <h2>أكلات اليوم وبكرة</h2>
-    <div class="en">Akalat</div>
-    <div class="tag">محتار شو تطبخ اليوم؟</div>
-    <ul><li><span>🍲</span>أكثر من 500 وصفة</li><li><span>✨</span>اقتراحات تتعلّم ذوقك</li><li><span>📅</span>منيو الأسبوع وقائمة الطلبات</li></ul>
+    <h2 data-en="Akalat">أكلات اليوم وبكرة</h2>
+    <div class="en" data-en="أكلات اليوم وبكرة">Akalat</div>
+    <div class="tag" data-en="Not sure what to cook today?">محتار شو تطبخ اليوم؟</div>
+    <ul><li><span>🍲</span><i data-en="500+ recipes">أكثر من 500 وصفة</i></li><li><span>✨</span><i data-en="Suggestions that learn your taste">اقتراحات تتعلّم ذوقك</i></li><li><span>📅</span><i data-en="Weekly menu and shopping list">منيو الأسبوع وقائمة الطلبات</i></li></ul>
     <div class="stores">
       <a href="https://play.google.com/store/apps/details?id=com.YK.akalat" aria-label="أكلات اليوم وبكرة على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
       <a href="https://apps.apple.com/app/id6835056898" aria-label="أكلات اليوم وبكرة على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
@@ -108,10 +117,10 @@
   <article class="app miz">
     <div class="band"></div>
     <img class="icon" src="icons/mizaniyati.png" alt="ميزانيتي">
-    <h2>ميزانيتي</h2>
-    <div class="en">Mizaniyati</div>
-    <div class="tag">كم يتبقى من راتبك؟</div>
-    <ul><li><span>💵</span>المتبقي ومصروفك اليومي</li><li><span>🧾</span>الفواتير والجمعيات والسلف</li><li><span>📩</span>الصق رسالة البنك وخلص</li></ul>
+    <h2 data-en="Mizaniyati">ميزانيتي</h2>
+    <div class="en" data-en="ميزانيتي">Mizaniyati</div>
+    <div class="tag" data-en="How much of your salary is left?">كم يتبقى من راتبك؟</div>
+    <ul><li><span>💵</span><i data-en="What’s left and your daily budget">المتبقي ومصروفك اليومي</i></li><li><span>🧾</span><i data-en="Bills, savings circles and loans">الفواتير والجمعيات والسلف</i></li><li><span>📩</span><i data-en="Paste a bank SMS and you’re done">الصق رسالة البنك وخلص</i></li></ul>
     <div class="stores">
       <a href="https://play.google.com/store/apps/details?id=com.YK.mizaniyati" aria-label="ميزانيتي على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
       <a href="https://apps.apple.com/app/id6837478023" aria-label="ميزانيتي على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
@@ -119,9 +128,29 @@
   </article>
 </main>
 <footer>
-  <a class="contact" href="mailto:yousef.ysj@gmail.com?subject=YK%20Apps"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2 7.4 5.6L19.4 7zM20 8.3l-7.4 5.6a1 1 0 0 1-1.2 0L4 8.3V17h16z"/></svg>تواصل معنا</a>
+  <a class="contact" href="mailto:yousef.ysj@gmail.com?subject=YK%20Apps"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2 7.4 5.6L19.4 7zM20 8.3l-7.4 5.6a1 1 0 0 1-1.2 0L4 8.3V17h16z"/></svg><i data-en="Contact us">تواصل معنا</i></a>
   <div class="mail">yousef.ysj@gmail.com</div>
   <div>© 2026 YK Apps</div>
 </footer>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-en]'));
+  els.forEach(function(e){e.setAttribute('data-ar',e.innerHTML)});
+  var titles={ar:document.title,en:'YK Apps'};
+  function set(l){
+    document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    els.forEach(function(e){e.innerHTML=e.getAttribute('data-'+l)});
+    document.title=titles[l];
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+    try{localStorage.setItem('lang',l)}catch(_){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang)})});
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(_){}
+  var q=new URLSearchParams(location.search).get('lang');
+  var l=q||saved||((navigator.language||'ar').toLowerCase().indexOf('ar')===0?'ar':'en');
+  if(l!=='ar'&&l!=='en')l='ar';
+  set(l);
+})();
+</script>
 </body>
 </html>
