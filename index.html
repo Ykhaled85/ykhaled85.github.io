@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقات YK</title>
+<meta name="description" content="فيتا، كم باقي، أكلات اليوم وبكرة، ميزانيتي. تطبيقات عربية مجانية على Google Play و App Store.">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f3ec;--card:#fff;--ink:#1b1b1f;--muted:#6c6a66;--line:rgba(0,0,0,.07);--btn:#111;--btnInk:#fff;--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px -12px rgba(40,30,10,.18)}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#18181c;--ink:#f3f1ed;--muted:#a19e98;--line:rgba(255,255,255,.08);--btn:#f3f1ed;--btnInk:#111;--shadow:0 10px 28px -12px rgba(0,0,0,.6)}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+
+  .hero{position:relative;text-align:center;padding:40px 20px 26px;isolation:isolate;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.5}
+  .hero::before{width:320px;height:320px;background:#f3c9a6;top:-140px;right:-40px}
+  .hero::after{width:300px;height:300px;background:#bfe6d3;top:-120px;left:-60px}
+  @media (prefers-color-scheme:dark){.hero::before,.hero::after{opacity:.16}}
+  .logo{width:84px;height:84px;display:block;margin:0 auto 14px;filter:drop-shadow(0 12px 20px rgba(200,87,45,.28))}
+  h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:800}
+  .lead{margin:6px auto 0;color:var(--muted);font-size:16px}
+
+  main{width:100%;max-width:1160px;margin:0 auto;padding:8px 18px 28px;display:grid;gap:16px;grid-template-columns:repeat(4,1fr);align-content:start}
+  .app{--c:#555;--t:#eee;position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px 16px;transition:transform .25s ease}
+  .app:hover{transform:translateY(-3px)}
+  .band{position:absolute;inset:0 0 auto 0;height:62px;background:linear-gradient(135deg,var(--t),color-mix(in srgb,var(--c) 50%,var(--t)))}
+  .icon{position:relative;width:72px;height:72px;border-radius:18px;margin-top:24px;border:3px solid var(--card);background:var(--card);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--c) 60%,transparent)}
+  .app h2{margin:10px 0 0;font-size:19px;font-weight:800;line-height:1.3}
+  .en{color:var(--muted);font-size:12.5px}
+  .tag{margin-top:6px;color:var(--c);font-weight:700;font-size:14px}
+  @media (prefers-color-scheme:dark){.tag{color:color-mix(in srgb,var(--c) 55%,#fff)}}
+  ul{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:7px;width:100%;text-align:right;flex:1}
+  li{display:flex;gap:8px;align-items:center;font-size:13.5px}
+  li span{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+  .stores{display:grid;gap:8px;width:100%}
+  .stores a{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--btn);color:var(--btnInk);text-decoration:none;direction:ltr;transition:opacity .2s}
+  .stores a:hover{opacity:.85}
+  .stores svg{width:18px;height:18px;flex:none;fill:currentColor}
+  .stores b{font-size:14px;white-space:nowrap}
+
+  .vita{--c:#e06a12;--t:#d4f1e6} .kam{--c:#1f7a4d;--t:#cfe9da} .akalat{--c:#c8572d;--t:#fbe3d2} .miz{--c:#7a4a2a;--t:#efe3cf}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:4px 20px 22px;display:grid;gap:6px;justify-items:center}
+  .contact{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+  .contact:hover{border-color:#c8572d}
+  .contact svg{width:18px;height:18px;fill:#c8572d}
+  .mail{direction:ltr;font-size:12.5px}
+
+  @media (max-width:980px){main{gap:10px}.app{padding:0 10px 12px}ul{display:none}.tag{flex:1;margin-bottom:12px}.stores b{font-size:12.5px}}
+  @media (max-width:700px){
+    .hero{padding:26px 14px 16px} .logo{width:64px;height:64px;margin-bottom:10px} .lead{font-size:14px}
+    main{gap:6px;padding:4px 8px 18px}
+    .app{padding:0 5px 8px;border-radius:14px}
+    .band{height:38px} .icon{width:52px;height:52px;border-radius:13px;margin-top:12px;border-width:2px}
+    .app h2{font-size:13px;margin-top:6px} .en{display:none} .tag{font-size:10.5px;line-height:1.35;margin:3px 0 8px;font-weight:500}
+    .stores{grid-template-columns:1fr 1fr;gap:4px} .stores a{padding:7px 0;border-radius:9px} .stores b{display:none} .stores svg{width:16px;height:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="logo.svg" alt="YK">
+  <h1>تطبيقات تسهّل يومك</h1>
+  <p class="lead">مجانية على أندرويد وآيفون، بالعربي والإنجليزي، وبدون تسجيل دخول</p>
+</header>
+<main>
+  <article class="app vita">
+    <div class="band"></div>
+    <img class="icon" src="icons/vita.png" alt="فيتا">
+    <h2>فيتا</h2>
+    <div class="en">Vita</div>
+    <div class="tag">تذكير الفيتامينات والمكمّلات</div>
+    <ul><li><span>⏰</span>تذكير لكل جرعة في موعدها</li><li><span>⚠️</span>تنبيه للتعارض بين المكمّلات</li><li><span>📚</span>مكتبة لأكثر من 80 مكمّلًا</li></ul>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=com.YK.vita" aria-label="فيتا على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
+      <a href="https://apps.apple.com/app/id6829805296" aria-label="فيتا على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
+    </div>
+  </article>
+  <article class="app kam">
+    <div class="band"></div>
+    <img class="icon" src="icons/kambaqi.png" alt="كم باقي؟">
+    <h2>كم باقي؟</h2>
+    <div class="en">Kam Baqi</div>
+    <div class="tag">عدّاد الراتب ورمضان ومناسباتك</div>
+    <ul><li><span>💰</span>الراتب والويكند والأعياد</li><li><span>⏳</span>«كم مضى؟» من يومك المميز</li><li><span>📸</span>بطاقة مشاركة للستوري</li></ul>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=com.YK.kambaqi" aria-label="كم باقي؟ على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
+      <a href="https://apps.apple.com/app/id6831896782" aria-label="كم باقي؟ على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
+    </div>
+  </article>
+  <article class="app akalat">
+    <div class="band"></div>
+    <img class="icon" src="icons/akalat.png" alt="أكلات اليوم وبكرة">
+    <h2>أكلات اليوم وبكرة</h2>
+    <div class="en">Akalat</div>
+    <div class="tag">محتار شو تطبخ اليوم؟</div>
+    <ul><li><span>🍲</span>أكثر من 500 وصفة</li><li><span>✨</span>اقتراحات تتعلّم ذوقك</li><li><span>📅</span>منيو الأسبوع وقائمة الطلبات</li></ul>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=com.YK.akalat" aria-label="أكلات اليوم وبكرة على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
+      <a href="https://apps.apple.com/app/id6835056898" aria-label="أكلات اليوم وبكرة على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
+    </div>
+  </article>
+  <article class="app miz">
+    <div class="band"></div>
+    <img class="icon" src="icons/mizaniyati.png" alt="ميزانيتي">
+    <h2>ميزانيتي</h2>
+    <div class="en">Mizaniyati</div>
+    <div class="tag">كم يتبقى من راتبك؟</div>
+    <ul><li><span>💵</span>المتبقي ومصروفك اليومي</li><li><span>🧾</span>الفواتير والجمعيات والسلف</li><li><span>📩</span>الصق رسالة البنك وخلص</li></ul>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=com.YK.mizaniyati" aria-label="ميزانيتي على Google Play"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path d="M16.6 15.3 13.3 12l3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path d="M16.6 8.7 13.3 12 3.6 2.2c.4-.4 1-.4 1.7 0z" opacity=".75"/><path d="M16.6 15.3 5.3 21.8c-.7.4-1.3.4-1.7 0l9.7-9.8z" opacity=".55"/></svg><b>Google Play</b></a>
+      <a href="https://apps.apple.com/app/id6837478023" aria-label="ميزانيتي على App Store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>App Store</b></a>
+    </div>
+  </article>
+</main>
+<footer>
+  <a class="contact" href="mailto:yousef.ysj@gmail.com?subject=YK%20Apps"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2 7.4 5.6L19.4 7zM20 8.3l-7.4 5.6a1 1 0 0 1-1.2 0L4 8.3V17h16z"/></svg>تواصل معنا</a>
+  <div class="mail">yousef.ysj@gmail.com</div>
+  <div>© 2026 YK Apps</div>
+</footer>
+</body>
+</html>
